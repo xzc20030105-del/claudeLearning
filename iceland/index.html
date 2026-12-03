@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冰岛一日游路线</title>
+<meta name="description" content="从雷克雅未克出发的三条经典冰岛一日游：黄金圈、南岸瀑布与黑沙滩、斯奈山半岛。含地图、时间表、日照与选择建议。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+/* VOICE: 一本北欧公路地图册的旅行小册子——安静、清晰、带一点风雪气息
+   IDEA: 司机手里的路书：一张能点的地图 + 一列悬挂时间的行程表
+   PICTURE: 顶部分层的冰岛风景；路线区是真实经纬度绘制的西南冰岛地图与路线
+   COLOUR and TYPE: 雪白底、玄武岩墨色、冰川蓝为主，国旗红点睛；路线各用金/冰蓝/苔绿；Noto Serif SC 标题 + Noto Sans SC 正文
+   LAYOUT: 全宽风景头图 → 路线切换 → 地图|时间表 → 白昼条 → 对比 → 帮我选 → 贴士 → 问答 → 页脚 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5f7f7,#0f1518);--paper:light-dark(#ffffff,#172025);--ink:light-dark(#1b2327,#e6ecee);
+ --mute:light-dark(#5b676d,#9aa8ae);--line:light-dark(#dde3e5,#2a363c);--sea:light-dark(#d7e7ee,#12232c);
+ --land:light-dark(#eef1ec,#1f2a2e);--ice:light-dark(#ffffff,#d9ecf3);--red:#d72638;--blue:#2f7fae;
+ --c:#c98a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+/* nav */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);white-space:nowrap;font-size:15px}
+.top nav a:hover{color:var(--ink);background:var(--line)}
+/* hero */
+.hero{position:relative;color:#fff;background:#0e2230;overflow:hidden;display:grid}.hero>*{grid-area:1/1}
+.hero svg{display:block;width:100%;height:100%;min-height:clamp(340px,52vw,560px)}
+.hero .txt{position:relative;width:100%;padding-bottom:150px!important;padding:clamp(24px,6vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-start}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:900;max-width:14em;text-shadow:0 2px 24px #0006}
+.hero p{max-width:34em;font-size:17px;color:#e3eef3;margin:14px 0 22px;text-shadow:0 1px 10px #0008}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:#ffffffe8;color:#1b2327;text-decoration:none;font-weight:500;border:0;font:inherit;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* route tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.tab{all:unset;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px;transition:border-color .2s,transform .2s}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tab:hover{transform:translateY(-2px)}
+.tab b{font-family:"Noto Serif SC",serif;font-size:19px;display:flex;align-items:center;gap:8px}
+.tab b i{width:12px;height:12px;border-radius:50%}
+.tab small{color:var(--mute);font-size:14px}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:0 6px 24px -12px var(--c)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 4px}
+.stats div{display:grid}.stats dt{font-size:13px;color:var(--mute)}.stats dd{margin:0;font-weight:700;font-size:20px;white-space:nowrap}
+.plan{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.map{padding:8px;position:sticky;top:80px}
+.map svg{width:100%;height:auto;display:block;border-radius:10px}
+.map .cap{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);padding:6px 6px 2px;flex-wrap:wrap}
+.coast{fill:var(--land);stroke:light-dark(#9fb1b8,#3d4f57);stroke-width:1.2}
+.glac{fill:var(--ice);stroke:light-dark(#b9d6e2,#7fa9ba);stroke-width:1}
+.lake{fill:var(--sea)}
+.mlab{font-size:11px;fill:var(--mute);font-family:"Noto Sans SC",sans-serif}
+.rt{fill:none;stroke:var(--c);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.pin circle{fill:var(--c);stroke:#fff;stroke-width:2;transition:r .2s}
+.pin text{fill:#fff;font:700 10px "Noto Sans SC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin{cursor:pointer}.pin.on circle{r:12}
+.home circle{fill:var(--ink)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:6px 0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.tl li:last-child{border:0}
+.tl li.on{background:color-mix(in srgb,var(--c) 10%,transparent)}
+.tl time{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
+.tl h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tl h3 span{font:400 13px "Noto Sans SC",sans-serif;color:var(--mute)}
+.tl p{margin:6px 0 0;font-size:15.5px}
+.tl .meta{font-size:13px;color:var(--mute);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.tl .tip{margin-top:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.extra{padding:16px 18px;border-top:1px solid var(--line)}
+.extra h3{font-size:16px;margin-bottom:8px}
+.extra ul{margin:0;padding-left:1.2em;font-size:15px}
+/* daylight */
+.day{margin-top:24px;padding:18px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;gap:4px}
+.seg button{all:unset;cursor:pointer;padding:10px 14px;border-radius:8px;font-size:15px;min-height:24px}
+.seg button:focus-visible{outline:2px solid var(--blue)}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0002;font-weight:700}
+.bar{position:relative;height:46px;margin:18px 0 6px;border-radius:8px;background:light-dark(#2b3a47,#0a1014);overflow:hidden}
+.bar .sun{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#f6c86a,#fff1c9 30%,#fff1c9 70%,#f6c86a);transition:left .4s,width .4s}
+.bar .st{position:absolute;top:10px;bottom:10px;background:var(--c);border-radius:4px;opacity:.9;outline:2px solid #fff8}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.daynote{margin:10px 0 0;font-size:15px}
+/* compare */
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14px;color:var(--mute);font-weight:500;background:var(--bg)}
+td b{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+td b i{width:10px;height:10px;border-radius:50%}
+.nw{white-space:nowrap}
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.q{padding:18px}
+.q fieldset{border:0;padding:0;margin:0 0 16px}
+.q legend{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.opts input{position:absolute;opacity:0}
+.opts label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:700}
+.opts label:has(input:focus-visible){outline:2px solid var(--blue)}
+.res{padding:22px;border-width:2px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.res .big{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;color:var(--c)}
+.meter{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.meter div{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.meter div i{display:block;height:100%;transition:width .4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border:0;font:inherit;cursor:pointer;align-self:flex-start}
+/* tips */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.tipc{padding:18px}
+.tipc svg{width:36px;height:36px;margin-bottom:6px}
+.tipc p,.tipc ul{margin:6px 0 0;font-size:15px}.tipc ul{padding-left:1.2em}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
+details p{margin:0;padding:0 18px 16px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:4px 0}
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+@media(max-width:900px){.plan,.quiz{grid-template-columns:minmax(0,1fr)}.map{position:static}}
+@media(max-width:600px){.tabs{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:52px minmax(0,1fr);padding:12px}.tl time{font-size:17px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+ .top nav{display:none}.ticks span:nth-child(even){display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#2f7fae"/><path d="M0 11h26v4H0zM8 0h4v26H8z" fill="#fff"/><path d="M0 12h26v2H0zM9 0h2v26H9z" fill="#d72638"/></svg>冰岛一日游</a>
+ <nav aria-label="页面导航"><a href="#routes">三条路线</a><a href="#compare">对比</a><a href="#pick">帮我选</a><a href="#tips">出行贴士</a><a href="#faq">常见问题</a></nav>
+</div></header>
+
+<section class="hero" id="top" aria-label="封面">
+ <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="冰岛风景插画：极光下的雪山、瀑布与黑沙滩">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2a"/><stop offset=".55" stop-color="#1d4660"/><stop offset="1" stop-color="#7fb2c6"/></linearGradient>
+   <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fe3b4" stop-opacity="0"/><stop offset=".4" stop-color="#6fe3b4" stop-opacity=".55"/><stop offset=".75" stop-color="#7fd0ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></linearGradient>
+   <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf6fb"/><stop offset="1" stop-color="#bfe0ec"/></linearGradient>
+   <linearGradient id="beach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2326"/><stop offset="1" stop-color="#0b0d0e"/></linearGradient>
+  </defs>
+  <rect width="1200" height="560" fill="url(#sky)"/>
+  <path d="M-50 190 C200 90 420 210 640 120 S980 60 1260 150 L1260 210 C980 130 820 200 640 190 S220 160 -50 250Z" fill="url(#aur)"/>
+  <g fill="#fff" opacity=".7"><circle cx="120" cy="60" r="1.4"/><circle cx="340" cy="40" r="1"/><circle cx="560" cy="70" r="1.2"/><circle cx="900" cy="30" r="1.4"/><circle cx="1080" cy="90" r="1"/><circle cx="760" cy="50" r="1"/></g>
+  <!-- 远山与冰盖 -->
+  <path d="M0 360 L120 300 L210 330 L330 260 L450 320 L560 280 L700 330 L820 250 L960 310 L1080 270 L1200 320 V560 H0Z" fill="#5d8296"/>
+  <path d="M300 272 L330 260 L362 276 L345 280 L330 272 L315 282Z M792 262 L820 250 L850 264 L835 268 L820 260 L805 270Z" fill="#eef7fb"/>
+  <!-- 教会山式的锥形山 -->
+  <path d="M760 420 C800 380 830 300 880 268 C905 252 925 262 950 300 C985 350 1020 390 1070 420Z" fill="#30495a"/>
+  <path d="M860 280 C880 262 905 252 925 266 C910 270 895 290 880 292Z" fill="#e9f3f7"/>
+  <!-- 中景玄武岩崖与瀑布 -->
+  <path d="M0 400 L0 330 C80 320 160 300 260 304 L300 300 L300 470 L0 470Z" fill="#2a3d48"/>
+  <path d="M300 300 L360 300 L360 470 L300 470Z" fill="#35505e"/>
+  <rect x="262" y="304" width="38" height="160" fill="url(#fall)" opacity=".95"/>
+  <ellipse cx="281" cy="466" rx="60" ry="14" fill="#e6f3f8" opacity=".6"/>
+  <path d="M360 300 C460 310 560 340 640 380 L640 470 L360 470Z" fill="#22343e"/>
+  <!-- 黑沙滩与海蚀柱 -->
+  <path d="M0 470 C300 452 700 446 1200 462 V560 H0Z" fill="url(#beach)"/>
+  <path d="M0 500 C320 486 760 482 1200 496" stroke="#e9f4f8" stroke-width="3" fill="none" opacity=".7"/>
+  <path d="M1020 470 l12 -70 l10 -8 l12 78Z M1080 472 l8 -46 l8 -4 l10 50Z M1124 474 l6 -30 l7 -2 l6 32Z" fill="#141a1d"/>
+  <g fill="#3a4a52"><rect x="560" y="420" width="10" height="50"/><rect x="572" y="410" width="10" height="60"/><rect x="584" y="428" width="10" height="42"/><rect x="596" y="416" width="10" height="54"/></g>
+ </svg>
+ <div class="txt wrap">
+  <h1>从雷克雅未克出发，一天看懂冰岛</h1>
+  <p>三条被各大本地旅行社反复验证的经典一日游：裂谷与间歇泉、瀑布与黑沙滩、冰川下的“冰岛缩影”。每条都有地图、分钟级时间表和季节提示。</p>
+  <div class="chips" id="heroChips"></div>
+ </div>
+</section>
+
+<section class="band" id="routes"><div class="wrap">
+ <h2>选一条路线，看它怎么走</h2>
+ <p class="lead">点地图上的编号或右侧任一站点，二者会同步高亮。时间为夏季团常见安排，冬季见下方白昼条。</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <dl class="stats" id="stats"></dl>
+ <p id="intro" style="margin:0;max-width:70ch"></p>
+ <div class="plan">
+  <div class="card map"><svg id="map" viewBox="0 0 600 470" role="img" aria-label="冰岛西南部路线地图"></svg>
+   <div class="cap"><span id="mapcap"></span><span>示意地图，按真实经纬度绘制</span></div></div>
+  <div class="card"><ol class="tl" id="tl"></ol><div class="extra" id="extra"></div></div>
+ </div>
+ <div class="card day">
+  <div class="dayhead"><h3>白昼够不够用？</h3>
+   <div class="seg" role="group" aria-label="选择季节" id="seg">
+    <button data-s="summer" aria-pressed="true">夏 6 月</button><button data-s="shoulder" aria-pressed="false">春秋 3·9 月</button><button data-s="winter" aria-pressed="false">冬 12 月</button></div></div>
+  <div class="bar" id="bar"></div><div class="ticks" id="ticks"></div>
+  <p class="daynote" id="daynote"></p>
+ </div>
+</div></section>
+
+<section class="band alt" id="compare"><div class="wrap">
+ <h2>三条路线一眼对比</h2>
+ <p class="lead">价格为跟团参考区间（不含午餐与额外项目），按 1 ISK ≈ 0.052 元粗略换算，实际以预订页为准。</p>
+ <div style="margin-top:20px"><table class="stack" id="cmp"><thead><tr><th>路线</th><th>时长</th><th>车程</th><th>强度</th><th>跟团参考价</th><th>最适合</th><th>代表风景</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="pick"><div class="wrap">
+ <h2>只有一天，选哪条？</h2>
+ <p class="lead">回答三个问题，按你的情况打分推荐。</p>
+ <div class="quiz">
+  <form class="card q" id="quiz">
+   <fieldset><legend>这是第几次来冰岛？</legend><div class="opts">
+    <label><input type="radio" name="q1" value="first" checked>第一次</label><label><input type="radio" name="q1" value="again">来过，想看点不一样的</label></div></fieldset>
+   <fieldset><legend>什么时候去？</legend><div class="opts">
+    <label><input type="radio" name="q2" value="summer" checked>5–9 月</label><label><input type="radio" name="q2" value="winter">10–4 月</label></div></fieldset>
+   <fieldset><legend>最想看什么？</legend><div class="opts">
+    <label><input type="radio" name="q3" value="geo" checked>地质奇观、历史</label><label><input type="radio" name="q3" value="water">瀑布、冰川、黑沙滩</label><label><input type="radio" name="q3" value="photo">小众海岸与摄影</label></div></fieldset>
+   <fieldset style="margin:0"><legend>能接受多长的车程？</legend><div class="opts">
+    <label><input type="radio" name="q4" value="short" checked>越短越好</label><label><input type="radio" name="q4" value="long">长一点也没关系</label></div></fieldset>
+  </form>
+  <div class="card res" id="res"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tips"><div class="wrap">
+ <h2>出发前，记住这几件事</h2>
+ <div class="grid4">
+  <div class="card tipc"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 8h16l3 8-4 2v12H11V18l-4-2z" fill="#2f7fae"/></svg><h3>洋葱式穿衣</h3><ul><li>速干内层 + 抓绒 + 防风防水外套</li><li>防水徒步鞋，冬季加冰爪</li><li>帽子、手套，夏天也带</li></ul></div>
+  <div class="card tipc"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 24c4-6 8-6 14 0s10 6 14 0v6H4z" fill="#d72638"/><path d="M4 18c4-6 8-6 14 0s10 6 14 0" stroke="#d72638" stroke-width="2.5" fill="none"/></svg><h3>黑沙滩的“疯狗浪”</h3><p>Reynisfjara 的突发大浪每年都造成伤亡。离水线至少 30 米，永远不要背对大海拍照。</p></div>
+  <div class="card tipc"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#c98a12" stroke-width="3"/><path d="M18 10v9l6 4" stroke="#c98a12" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>天气与路况</h3><p>出发前查 vedur.is（天气）和 umferdin.is（路况）。自驾者在 safetravel.is 登记行程。紧急电话 112。</p></div>
+  <div class="card tipc"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="18" rx="3" fill="#5b8a3c"/><circle cx="18" cy="19" r="5" fill="#fff"/></svg><h3>跟团还是自驾？</h3><p>冬季、首次来、不熟悉冰雪路面，建议跟团或包车。夏季自驾更自由，但各景点停车多需付费（约 750–1,000 ISK）。</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+ <h2>常见问题</h2>
+ <details><summary>一天能把三条路线都走完吗？</summary><p>不能。三条路线方向不同，单条就要 8–11 小时，最多一天一条。时间宽裕时推荐顺序：黄金圈 → 南岸 → 斯奈山半岛。</p></details>
+ <details><summary>冬天还能玩吗？能看极光吗？</summary><p>可以，但白天只有 4–5 小时，景点停留会被压缩，部分步道（如塞里雅兰瀑布后方）结冰封闭。极光一般在晚上另行参加“极光团”，与一日游不冲突。</p></details>
+ <details><summary>冰川徒步需要经验吗？</summary><p>不需要，但必须跟持证向导，由向导提供冰爪、冰镐和安全带。不要在没有向导的情况下走上冰川。</p></details>
+ <details><summary>什么时候能看到海鹦？</summary><p>大约 5 月中旬至 8 月中旬，南岸路线的迪霍拉里（Dyrhólaey）是常见观赏点，繁殖期部分区域可能临时封闭。</p></details>
+ <details><summary>带小孩或老人选哪条？</summary><p>黄金圈最轻松：车程最短、步道平缓、每站都有停车场和洗手间。</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>路线参考 Reykjavik Excursions、Gray Line Iceland、Arctic Adventures 等冰岛本地旅行社公开的经典一日游行程整理而成，本站非任何旅行社官网。</p>
+ <p>时间、价格与开放情况会随季节和天气变化，出行前请以实际预订信息为准。</p>
+</div></footer>
+
+<script>
+{
+const R=[
+{id:'golden-circle',name:'黄金圈经典',en:'Golden Circle',color:'#c98a12',hours:'约 8–9 小时',km:'约 300 km',level:'轻松',levelN:1,
+ price:'10,000–15,000 ISK',cny:'≈ ¥520–780',best:'首次来冰岛、亲子、冬季',scene:'板块裂谷、间歇泉、双层瀑布',
+ intro:'冰岛最经典的一日游，几乎每家旅行社都有。路程最短、节奏最松，把“地质课本”上的三大奇观一次看完。',
+ back:'17:30',stops:[
+ {t:'08:30',d:0,n:'雷克雅未克出发',e:'Reykjavík',ll:[-21.94,64.146],p:'酒店或巴士站接人，向东驶向辛格韦德利，约 50 分钟。'},
+ {t:'09:20',d:80,n:'辛格韦德利国家公园',e:'Þingvellir',ll:[-21.13,64.256],p:'北美与欧亚板块在这里分离，沿 Almannagjá 大裂谷步行；公元 930 年冰岛议会“阿尔庭”在此成立，是联合国世界遗产。',tip:'可加订 Silfra 裂缝浮潜，水温常年约 2–4℃，水下能见度极高，需提前预约。'},
+ {t:'11:10',d:60,n:'Friðheimar 番茄温室午餐',e:'Friðheimar',ll:[-20.69,64.17],p:'用地热和人工补光全年种番茄的温室餐厅，招牌是无限续的番茄汤配现烤面包。',tip:'热门时段需提前订位；也可改在盖歇尔游客中心用餐。'},
+ {t:'12:40',d:60,n:'盖歇尔地热区',e:'Geysir · Strokkur',ll:[-20.30,64.31],p:'史托克间歇泉每 5–10 分钟喷发一次，水柱 15–20 米。英文 geyser 一词就来自这里的大间歇泉。',tip:'站在上风处，水温接近沸点，不要越过绳索。'},
+ {t:'13:55',d:60,n:'黄金瀑布',e:'Gullfoss',ll:[-20.12,64.326],p:'赫维塔河分两级跌入峡谷，总落差约 32 米。上下两层观景台都值得走，晴天有彩虹。',tip:'下层步道离水雾很近，带防水外套；冬季下层常因结冰封闭。'},
+ {t:'15:40',d:35,n:'克里斯火山口',e:'Kerið',ll:[-20.885,64.041],p:'约三千年前形成的红色火山渣火山口，坑底是一汪蓝绿色湖水，绕口一圈约 15 分钟。',tip:'需付少量门票；部分团此站改为秘密泻湖温泉。'}],
+ extra:['秘密泻湖 Secret Lagoon 或 Laugarvatn Fontana 温泉','朗格冰川雪地摩托（加 3–4 小时）','Silfra 浮潜 + 黄金圈组合团'],
+ winter:'冬季团多在 09:00 出发，辛格韦德利恰好赶上日出，黄金瀑布在正午光线最好；天黑后返程，偶尔能在路上遇到极光。'},
+{id:'south-coast',name:'南岸瀑布与黑沙滩',en:'South Coast',color:'#2f7fae',hours:'约 10–11 小时',km:'约 370 km',level:'中等',levelN:2,
+ price:'13,000–18,000 ISK',cny:'≈ ¥680–940',best:'爱瀑布、冰川与海岸风光的人',scene:'60 米瀑布、冰川舌、黑沙滩',
+ intro:'沿 1 号环岛公路向东到维克镇，一路是冰岛明信片上的画面：能走到背后的瀑布、近距离的冰川和玄武岩柱黑沙滩。',
+ back:'19:00',stops:[
+ {t:'08:00',d:0,n:'雷克雅未克出发',e:'Reykjavík',ll:[-21.94,64.146],p:'经赫拉加尔济的温室小镇和南部平原，约 2 小时车程，途中可远眺赫克拉火山。'},
+ {t:'10:00',d:60,n:'塞里雅兰瀑布',e:'Seljalandsfoss',ll:[-19.989,63.616],p:'落差约 60 米，可沿小径绕到瀑布背后；往北步行 10 分钟是藏在峡谷里的 Gljúfrabúi 瀑布。',tip:'一定会被淋湿，穿防水外套和防滑鞋；冬季背后小径常封闭。'},
+ {t:'11:20',d:60,n:'斯科加瀑布',e:'Skógafoss',ll:[-19.511,63.532],p:'宽约 25 米、落差约 60 米的水帘，晴天常挂双彩虹。右侧约 500 级台阶通往瀑布顶的观景台。',tip:'体力好的话顺着台阶上方步道再走 15 分钟，能看到上游一连串小瀑布。'},
+ {t:'12:40',d:60,n:'索尔黑马冰川',e:'Sólheimajökull',ll:[-19.37,63.53],p:'米达尔斯冰盖伸出的一条冰舌。从停车场步行约 20 分钟到冰川前缘，能看到夹着火山灰的黑白冰层。',tip:'不要独自上冰；可加订 3 小时向导冰川徒步。'},
+ {t:'14:00',d:50,n:'维克镇午餐',e:'Vík í Mýrdal',ll:[-19.006,63.419],p:'冰岛最南端的小镇，山坡上的红顶白教堂是标志性画面，镇上有餐厅和超市。'},
+ {t:'15:00',d:60,n:'雷尼斯黑沙滩',e:'Reynisfjara',ll:[-19.045,63.404],p:'黑色火山砂、整面墙般的玄武岩柱和海中矗立的雷尼斯海蚀柱，传说是被阳光石化的巨魔。',tip:'这里有致命的“疯狗浪”，离水线至少 30 米，看到黄色/红色警示灯时绝不靠近。'},
+ {t:'16:15',d:45,n:'迪霍拉里海岬',e:'Dyrhólaey',ll:[-19.13,63.402],p:'巨大的海蚀拱门和白色灯塔，可俯瞰整条黑沙海岸。约 5 月中至 8 月中，悬崖上常有海鹦。',tip:'风很大，注意崖边；繁殖期部分区域可能临时封闭。'}],
+ extra:['冬季（约 11–3 月）卡特拉冰洞，从维克出发','冰川徒步 + 南岸组合团','加 Kvernufoss 小众瀑布'],
+ winter:'12 月日照只有约 4 小时，团通常 08:30 摸黑出发，在塞里雅兰瀑布迎来日出，黑沙滩已接近日落。景点停留会缩短，部分团只到维克为止。'},
+{id:'snaefellsnes',name:'斯奈山半岛',en:'Snæfellsnes',color:'#5b8a3c',hours:'约 10.5–11.5 小时',km:'约 450 km',level:'中等',levelN:2,
+ price:'17,000–25,000 ISK',cny:'≈ ¥880–1,300',best:'回头客、摄影爱好者、想避开人潮',scene:'教会山、海崖、冰川火山',
+ intro:'被称为“冰岛缩影”：一座半岛上集齐冰川火山、玄武岩海崖、黑卵石海滩和海豹。车程最长，但游客比南岸少得多。',
+ back:'18:45',stops:[
+ {t:'08:00',d:0,n:'雷克雅未克出发',e:'Reykjavík',ll:[-21.94,64.146],p:'经海底隧道穿过鲸湾峡湾，向北约 1 小时到博加内斯。'},
+ {t:'09:10',d:20,n:'博加内斯补给',e:'Borgarnes',ll:[-21.92,64.539],p:'半岛前的最后一个大镇，喝咖啡、上洗手间、买午餐零食。'},
+ {t:'10:00',d:25,n:'盖尔杜贝格玄武岩墙',e:'Gerðuberg',ll:[-22.36,64.86],p:'长约 1 公里、整齐排列的六边形玄武岩柱，像一堵天然城墙。'},
+ {t:'10:50',d:30,n:'伊特里通加海豹滩',e:'Ytri Tunga',ll:[-23.08,64.803],p:'金色沙滩旁的礁石上常有港海豹晒太阳，6–7 月最多。',tip:'保持安静、不要投喂或靠得太近，望远镜很有用。'},
+ {t:'11:40',d:25,n:'布迪尔黑教堂',e:'Búðakirkja',ll:[-23.385,64.821],p:'熔岩原上孤零零的一座黑色木教堂，背景是斯奈菲尔冰川，极简又出片。'},
+ {t:'12:20',d:90,n:'阿尔纳斯塔皮海崖与午餐',e:'Arnarstapi · Hellnar',ll:[-23.62,64.767],p:'玄武岩海崖、Gatklettur 拱石和海鸟。可沿约 2.5 公里的海岸步道走到海德纳，在小渔村吃鱼汤。'},
+ {t:'14:15',d:45,n:'黑卵石海滩',e:'Djúpalónssandur',ll:[-23.90,64.75],p:'满滩被磨圆的黑卵石，散落着 1948 年英国拖网渔船的残骸，还有渔民测试力气的四块“举石”。头顶的斯奈菲尔冰川火山正是《地心游记》的入口。'},
+ {t:'15:30',d:45,n:'教会山与瀑布',e:'Kirkjufell',ll:[-23.31,64.942],p:'冰岛出镜率最高的山，高约 463 米，因《权力的游戏》出名。从 Kirkjufellsfoss 小瀑布后方构图是经典机位。',tip:'停车场需付费，日落和极光季节是拍摄高峰。'}],
+ extra:['斯蒂基斯霍尔米小镇与彩色港口','Vatnshellir 熔岩洞（夏季，约 1 小时）','半岛住一晚，第二天再看西峡湾方向'],
+ winter:'这是冬季最吃紧的一条：约 4 小时日照只够覆盖南岸几站，教会山常在天黑后到达。冬季建议改为两日游，或只选半岛南岸。'}
+];
+const SUN={summer:[3.1,23.9,'6 月几乎没有黑夜，日落后天色依然很亮，时间完全够用，还可以追加项目。'],
+ shoulder:[7.4,19.6,'3 月和 9 月白天约 12 小时，标准行程都能在天黑前完成，是性价比很高的季节。'],
+ winter:[11.3,15.5,'']};
+const $=s=>document.querySelector(s);
+const P=([lo,la])=>[(lo+24.2)*107,(65.25-la)*255];
+const coast=[[-22.70,63.81],[-22.72,63.95],[-22.56,64.0],[-22.4,64.05],[-21.97,64.07],[-21.97,64.13],[-22.03,64.155],[-21.85,64.18],[-21.75,64.25],[-21.85,64.28],[-21.4,64.38],[-21.95,64.35],[-22.08,64.32],[-21.95,64.45],[-21.92,64.54],[-22.3,64.62],[-22.55,64.68],[-22.9,64.78],[-23.15,64.8],[-23.38,64.82],[-23.62,64.77],[-23.85,64.73],[-24.05,64.88],[-23.85,64.92],[-23.7,64.9],[-23.45,64.93],[-23.26,64.93],[-23.0,65.02],[-22.73,65.08],[-22.4,65.05],[-22.0,65.1],[-21.8,65.2],[-21.8,65.6],[-16,65.6],[-16,63.6],[-18.0,63.48],[-18.7,63.4],[-19.0,63.41],[-19.13,63.395],[-19.4,63.47],[-19.6,63.5],[-20.0,63.55],[-20.2,63.58],[-20.6,63.72],[-21.0,63.8],[-21.15,63.86],[-21.38,63.85],[-21.7,63.83],[-22.43,63.84]];
+const pts=a=>a.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+const glac=[[-20.2,64.66,38,40,'朗格冰川'],[-19.1,63.64,34,24,'米达尔斯冰盖'],[-19.62,63.63,13,8,''],[-23.78,64.81,9,8,'斯奈菲尔冰川']];
+const base=`<rect width="600" height="470" class="lake"/><polygon class="coast" points="${pts(coast)}"/>`+
+ `<ellipse class="lake" cx="${P([-21.13,64.17])[0]}" cy="${P([-21.13,64.17])[1]}" rx="8" ry="20"/>`+
+ glac.map(([lo,la,rx,ry,l])=>{const[x,y]=P([lo,la]);return`<ellipse class="glac" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`+(l?`<text class="mlab" x="${x}" y="${y+4}" text-anchor="middle">${l}</text>`:'')}).join('')+
+ `<text class="mlab" x="${P([-20.5,64.0])[0]}" y="${P([-20.5,64.0])[1]}">南部平原</text><text class="mlab" x="${P([-23.6,65.15])[0]}" y="${P([-23.6,65.15])[1]}">布雷扎峡湾</text><text class="mlab" x="${P([-21,63.42])[0]}" y="${P([-21,63.42])[1]}">北大西洋</text><text class="mlab" x="${P([-19.65,63.82])[0]}" y="${P([-19.65,63.82])[1]}">▲ 赫克拉</text>`;
+let cur=R[0],season='summer',sel=-1;
+const min=t=>{const[h,m]=t.split(':');return+h*60+ +m};
+$('#heroChips').innerHTML=R.map(r=>`<a class="chip" href="#${r.id}"><i style="background:${r.color}"></i>${r.name}</a>`).join('');
+$('#tabs').innerHTML=R.map(r=>`<button class="tab" role="tab" id="t-${r.id}" data-id="${r.id}" style="--c:${r.color}"><b><i style="background:${r.color}"></i>${r.name}</b><small>${r.en} · ${r.hours} · ${r.km}</small></button>`).join('');
+$('#cmp tbody').innerHTML=R.map(r=>`<tr><td><b><i style="background:${r.color}"></i><a href="#${r.id}">${r.name}</a></b></td><td class="nw">${r.hours}</td><td class="nw">${r.km}</td><td>${r.level}</td><td><span class="nw">${r.price}</span><br><span class="nw" style="color:var(--mute)">${r.cny}</span></td><td>${r.best}</td><td>${r.scene}</td></tr>`).join('');
+function draw(){
+ const r=cur,s=r.stops,home=P(s[0].ll);
+ const line=[...s.map(x=>P(x.ll)),home].map(p=>p.join(',')).join(' ');
+ $('#map').innerHTML=base+`<polyline class="rt" points="${line}"/>`+s.map((x,i)=>{const[cx,cy]=P(x.ll);return i?`<g class="pin${sel===i?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${x.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}">${i}</text></g>`:`<g class="pin home"><circle cx="${cx}" cy="${cy}" r="7"/></g><text class="mlab" x="${cx+10}" y="${cy+14}" style="font-weight:700;fill:var(--ink)">雷克雅未克</text>`}).join('');
+ $('#mapcap').textContent=`${r.name} · 共 ${s.length-1} 站 · ${r.km}`;
+}
+function render(){
+ const r=cur;document.documentElement.style.setProperty('--c',r.color);
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===r.id));
+ $('#stats').innerHTML=[['时长',r.hours],['车程',r.km],['强度',r.level],['跟团参考价',`${r.price}`],['返回时间',r.back]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('#intro').textContent=r.intro;
+ $('#tl').innerHTML=r.stops.map((x,i)=>`<li data-i="${i}" class="${sel===i?'on':''}"><time>${x.t}</time><div><h3>${i?i+'. ':''}${x.n}<span>${x.e}</span></h3><p>${x.p}</p>${x.d?`<div class="meta"><span>停留约 ${x.d} 分钟</span></div>`:''}${x.tip?`<div class="tip">提示：${x.tip}</div>`:''}</div></li>`).join('')+
+  `<li data-i="-1"><time>${r.back}</time><div><h3>返回雷克雅未克</h3><p>送回酒店或市中心巴士站。</p></div></li>`;
+ $('#extra').innerHTML=`<h3>旅行社常见的加订/变体</h3><ul>${r.extra.map(e=>`<li>${e}</li>`).join('')}</ul>`;
+ draw();day();
+}
+function day(){
+ const r=cur,[a,b,note]=SUN[season],L=5,H=23,pct=h=>((Math.min(Math.max(h,L),H)-L)/(H-L)*100);
+ let bar=`<div class="sun" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></div>`;
+ const st=min(r.stops[0].t)/60,en=min(r.back)/60;
+ bar+=r.stops.filter(x=>x.d).map(x=>{const s=min(x.t)/60;return`<div class="st" title="${x.n}" style="left:${pct(s)}%;width:${pct(s+x.d/60)-pct(s)}%"></div>`}).join('');
+ $('#bar').innerHTML=bar;$('#bar').setAttribute('aria-label',`日照 ${fmt(a)}–${fmt(b)}，行程 ${r.stops[0].t}–${r.back}`);
+ $('#ticks').innerHTML=[6,8,10,12,14,16,18,20,22].map(h=>`<span style="left:${pct(h)}%">${h}:00</span>`).join('');
+ const light=r.stops.filter(x=>x.d).filter(x=>{const s=min(x.t)/60;return s>=a&&s+x.d/60<=b}).length,tot=r.stops.filter(x=>x.d).length;
+ $('#daynote').innerHTML=`日照约 <b class="nw">${fmt(a)}–${fmt(b)}</b>，按夏季时间表有 <b>${light}/${tot}</b> 个景点落在白天。`+(season==='winter'?r.winter:note);
+}
+const fmt=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
+function pick(i){sel=sel===i?-1:i;render();if(sel>0){const li=document.querySelector(`#tl li[data-i="${sel}"]`);if(li&&innerWidth<900)li.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function go(id,scroll){const r=R.find(x=>x.id===id);if(!r)return;if(r!==cur){cur=r;sel=-1;}render();if(scroll)$('#routes').scrollIntoView()}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){history.replaceState(null,'','#'+t.dataset.id);go(t.dataset.id)}});
+$('#tl').addEventListener('click',e=>{const li=e.target.closest('li');if(li&&+li.dataset.i>0)pick(+li.dataset.i)});
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.pin[data-i]');if(g)pick(+g.dataset.i)});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.pin[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;season=b.dataset.s;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));day()});
+function quiz(){
+ const f=new FormData($('#quiz')),v=k=>f.get(k),sc={'golden-circle':0,'south-coast':0,'snaefellsnes':0};
+ if(v('q1')==='first'){sc['golden-circle']+=3;sc['south-coast']+=3}else{sc['snaefellsnes']+=4;sc['south-coast']+=1}
+ if(v('q2')==='winter'){sc['golden-circle']+=3;sc['south-coast']+=1;sc['snaefellsnes']-=2}else{sc['snaefellsnes']+=2;sc['south-coast']+=2}
+ ({geo:()=>sc['golden-circle']+=4,water:()=>sc['south-coast']+=4,photo:()=>sc['snaefellsnes']+=4})[v('q3')]();
+ if(v('q4')==='short')sc['golden-circle']+=3;else{sc['snaefellsnes']+=2;sc['south-coast']+=1}
+ const max=Math.max(...Object.values(sc)),best=R.find(r=>sc[r.id]===max),top=12;
+ $('#res').style.setProperty('--c',best.color);$('#res').style.borderColor=best.color;
+ $('#res').innerHTML=`<span style="color:var(--mute)">推荐你走</span><div class="big">${best.name}</div><p style="margin:0">${best.intro}</p>`+
+  R.map(r=>`<div class="meter"><span>${r.name}</span><div><i style="width:${Math.max(4,sc[r.id]/top*100)}%;background:${r.color}"></i></div><span>${Math.max(0,sc[r.id])} 分</span></div>`).join('')+
+  `<a class="btn" href="#${best.id}">查看这条路线</a>`;
+}
+$('#quiz').addEventListener('change',quiz);quiz();
+const fromHash=()=>{const h=location.hash.slice(1);if(R.some(r=>r.id===h))go(h,true)};
+addEventListener('hashchange',fromHash);
+render();fromHash();
+}
+</script>
+</body>
+</html>
