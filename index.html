@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾光咖啡 · Lumen Coffee</title>
+  <meta name="description" content="拾光咖啡 —— 在线点单，随心定制你的每一杯。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="拾光咖啡 首页">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2B1E16"/><path d="M10 13h12l-1.5 9a2 2 0 0 1-2 1.6h-5a2 2 0 0 1-2-1.6z" fill="#F7F3EE"/><path d="M13 10q-1-1.5 0-3M16 10q-1-1.5 0-3M19 10q-1-1.5 0-3" stroke="#B7834A" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+        <span>拾光咖啡<small>LUMEN COFFEE</small></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#menu">菜单</a>
+        <a href="#customize">定制</a>
+        <a href="#story">关于</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="打开购物车">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SINCE 2026 · 每一杯都是现做</p>
+          <h1><span>拾起一束光，</span><br><span>调一杯<em>你的</em>咖啡。</span></h1>
+          <p class="lead">从杯型、温度、浓缩份数，到奶类、甜度与风味糖浆 —— 七个维度，随心组合，我们按你的方式萃取。</p>
+          <div class="hero-cta">
+            <a href="#customize" class="btn btn-primary">开始定制</a>
+            <a href="#menu" class="btn btn-ghost">浏览菜单</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>6</dt><dd>经典基底</dd></div>
+            <div><dt>2,000+</dt><dd>种口味组合</dd></div>
+            <div><dt>8′</dt><dd>平均出杯</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art">
+          <img src="assets/hero.svg" alt="一杯冒着热气的拿铁，旁边散落着咖啡豆" width="520" height="480">
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">THE MENU</p>
+          <h2>六款基底，一切从这里开始</h2>
+          <p class="sub">选一款你喜欢的，然后把它变成你的。</p>
+        </header>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customize -->
+    <section id="customize" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">CRAFT YOUR CUP</p>
+          <h2>调一杯，只属于你</h2>
+          <p class="sub">左侧的杯子会随你的选择实时变化。</p>
+        </header>
+
+        <div class="studio">
+          <div class="studio-preview">
+            <div class="preview-card">
+              <div class="tabs" id="drinkTabs" role="toolbar" aria-label="选择基底"></div>
+              <div class="cup-stage" id="cupStage" aria-live="polite"></div>
+              <div class="preview-meta">
+                <p class="menu-en" id="pvEn"></p>
+                <h3 id="pvName"></h3>
+                <p id="pvSummary"></p>
+              </div>
+            </div>
+          </div>
+
+          <form class="studio-options" id="customForm">
+            <div id="optionsRoot"></div>
+            <div class="order-bar">
+              <div class="stepper" id="qtyStepper">
+                <button type="button" data-step="-1" aria-label="减少数量">−</button>
+                <output id="qtyOut">1</output>
+                <button type="button" data-step="1" aria-label="增加数量">+</button>
+              </div>
+              <div class="order-price">
+                <span class="muted">单价 <span id="unitPrice">¥0</span></span>
+                <strong id="totalPrice">¥0</strong>
+              </div>
+              <button type="submit" class="btn btn-primary">加入购物车</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="section">
+      <div class="container story-grid">
+        <div class="story-art">
+          <img src="assets/beans.svg" alt="一袋拾光咖啡豆与散落的咖啡豆" width="460" height="420" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow">OUR BEANS</p>
+          <h2>好咖啡，没有标准答案</h2>
+          <p class="lead">我们每周从云南保山与埃塞俄比亚耶加雪菲的合作庄园少量烘焙，七天内用完。你只需要告诉我们你喜欢的样子。</p>
+          <ol class="steps">
+            <li><span>01</span><div><h4>选择基底</h4><p>六款经典意式与冷萃，各有性格。</p></div></li>
+            <li><span>02</span><div><h4>细调口味</h4><p>浓淡、冷热、奶与糖，交给你决定。</p></div></li>
+            <li><span>03</span><div><h4>到店或外送</h4><p>下单即萃取，平均 8 分钟出杯。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand"><span>拾光咖啡<small>LUMEN COFFEE</small></span></a>
+        <p class="muted">一家虚构的咖啡店。本站为演示项目，下单流程不会产生真实订单或付款。</p>
+      </div>
+      <div>
+        <h4>营业时间</h4>
+        <p class="muted">周一至周五 07:30 – 20:00<br>周末 09:00 – 21:00</p>
+      </div>
+      <div>
+        <h4>门店</h4>
+        <p class="muted">光影路 18 号 · 一层临街<br>（虚构地址）</p>
+      </div>
+    </div>
+    <p class="container copyright">© <span id="year"></span> Lumen Coffee</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cart" aria-hidden="true" aria-label="购物车">
+    <header class="drawer-head">
+      <h3>购物车</h3>
+      <button class="drawer-close" aria-label="关闭购物车">×</button>
+    </header>
+    <ul class="cart-list" id="cartList"></ul>
+    <footer class="drawer-foot">
+      <div class="cart-row total"><span>合计</span><strong id="cartTotal">¥0</strong></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>去结算</button>
+    </footer>
+  </aside>
+
+  <!-- Checkout -->
+  <dialog id="checkout" aria-labelledby="coTitle">
+    <form id="checkoutForm" novalidate>
+      <header class="dlg-head">
+        <h3 id="coTitle">确认订单</h3>
+        <button type="button" class="drawer-close" data-dismiss aria-label="关闭">×</button>
+      </header>
+      <ul class="co-summary" id="coSummary"></ul>
+      <div class="cart-row total"><span>应付</span><strong id="coTotal">¥0</strong></div>
+
+      <fieldset class="opt">
+        <legend>取餐方式</legend>
+        <div class="seg">
+          <label class="chip"><input type="radio" name="method" value="pickup" checked><span>到店自取</span></label>
+          <label class="chip"><input type="radio" name="method" value="delivery"><span>外送</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>称呼</span><input id="coName" required maxlength="20" placeholder="杯身上会写这个名字"></label>
+      <label class="field"><span>手机号</span><input id="coPhone" required inputmode="numeric" maxlength="11" placeholder="11 位手机号"></label>
+      <label class="field" id="addressField" hidden><span>送达地址</span><input id="coAddress" maxlength="60" placeholder="街道、楼栋、门牌号"></label>
+      <p class="muted small">演示站点：提交后不会产生真实订单或扣款。</p>
+      <button type="submit" class="btn btn-primary btn-block">提交订单</button>
+    </form>
+
+    <div id="successView" class="success" hidden>
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E8DCCB"/><path d="M20 33l8 8 16-17" fill="none" stroke="#2B1E16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>下单成功，<span id="orderName"></span></h3>
+      <p class="muted">取餐号</p>
+      <p class="order-no" id="orderNo"></p>
+      <p id="orderEta"></p>
+      <button type="button" class="btn btn-ghost" data-dismiss>好的</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

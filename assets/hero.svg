@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480" width="520" height="480">
+  <defs>
+    <g id="bean">
+      <ellipse cx="0" cy="0" rx="17" ry="11.5" fill="#4A2C1D"/>
+      <path d="M-15 1 C-6 -6 4 7 15 -1" fill="none" stroke="#2B1E16" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="-5" cy="-5" rx="6" ry="2.2" fill="#6E4630" opacity=".7"/>
+    </g>
+    <radialGradient id="coffee" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#B47A50"/>
+      <stop offset=".75" stop-color="#8A5536"/>
+      <stop offset="1" stop-color="#5E3824"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#FBF7F1"/>
+      <stop offset="1" stop-color="#EDE3D5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景圆与点缀 -->
+  <circle cx="270" cy="236" r="206" fill="#EDE3D5"/>
+  <circle cx="270" cy="236" r="206" fill="none" stroke="#E2D4C1" stroke-width="1.5" stroke-dasharray="2 8"/>
+  <circle cx="452" cy="88" r="10" fill="#B7834A" opacity=".5"/>
+  <circle cx="80" cy="140" r="5" fill="#B7834A" opacity=".6"/>
+
+  <!-- 枝叶 -->
+  <g fill="none" stroke="#2B1E16" stroke-width="2" stroke-linecap="round">
+    <path d="M420 330 C450 280 470 240 478 196"/>
+  </g>
+  <g stroke="#2B1E16" stroke-width="2" stroke-linejoin="round">
+    <path d="M446 278 C470 270 484 252 486 236 C466 240 450 256 446 278Z" fill="#9DAA86"/>
+    <path d="M434 300 C410 292 398 274 398 258 C418 264 432 280 434 300Z" fill="#B9C2A4"/>
+    <path d="M466 228 C484 216 490 198 488 182 C472 190 462 208 466 228Z" fill="#B9C2A4"/>
+    <circle cx="452" cy="250" r="7" fill="#C2513A"/>
+    <circle cx="462" cy="262" r="6" fill="#C2513A"/>
+  </g>
+
+  <!-- 蒸汽 -->
+  <g fill="none" stroke="#B7834A" stroke-width="3" stroke-linecap="round" opacity=".55">
+    <path d="M226 176 c-14 -20 14 -34 0 -56 s14 -36 0 -56"/>
+    <path d="M262 186 c-14 -20 14 -34 0 -56 s14 -36 0 -56"/>
+    <path d="M298 176 c-14 -20 14 -34 0 -56 s14 -36 0 -56"/>
+  </g>
+
+  <!-- 碟子 -->
+  <ellipse cx="262" cy="376" rx="178" ry="48" fill="#2B1E16" opacity=".06"/>
+  <ellipse cx="262" cy="364" rx="176" ry="46" fill="#FFFFFF" stroke="#2B1E16" stroke-width="2.2"/>
+  <ellipse cx="262" cy="360" rx="112" ry="26" fill="none" stroke="#E2D4C1" stroke-width="2"/>
+
+  <!-- 把手 -->
+  <path d="M376 250 C446 244 448 338 364 330" fill="none" stroke="#2B1E16" stroke-width="20" stroke-linecap="round"/>
+  <path d="M376 250 C446 244 448 338 364 330" fill="none" stroke="#FFFFFF" stroke-width="15.6" stroke-linecap="round"/>
+
+  <!-- 杯身 -->
+  <path d="M140 226 L384 226 C382 318 336 370 262 370 C188 370 142 318 140 226Z" fill="url(#body)" stroke="#2B1E16" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M166 258 C172 306 196 336 226 350" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <path d="M146 286 L378 286" stroke="#B7834A" stroke-width="2" opacity=".35"/>
+
+  <!-- 杯口与咖啡 -->
+  <ellipse cx="262" cy="226" rx="122" ry="30" fill="#FFFFFF" stroke="#2B1E16" stroke-width="2.2"/>
+  <ellipse cx="262" cy="229" rx="108" ry="23" fill="url(#coffee)"/>
+  <ellipse cx="262" cy="229" rx="108" ry="23" fill="none" stroke="#D9A97E" stroke-width="2" opacity=".5"/>
+  <!-- 拉花 -->
+  <path d="M262 246 C238 238 226 226 236 216 C244 209 256 213 262 221 C268 213 280 209 288 216 C298 226 286 238 262 246Z" fill="#F6ECDD"/>
+  <path d="M262 221 L262 244" stroke="#C69467" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M232 236 C220 232 214 226 218 220 M292 236 C304 232 310 226 306 220" fill="none" stroke="#F6ECDD" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 勺子 -->
+  <g transform="rotate(-8 140 380)">
+    <rect x="64" y="372" width="96" height="9" rx="4.5" fill="#D8C8B3" stroke="#2B1E16" stroke-width="2"/>
+    <ellipse cx="172" cy="376.5" rx="22" ry="12" fill="#D8C8B3" stroke="#2B1E16" stroke-width="2"/>
+  </g>
+
+  <!-- 咖啡豆 -->
+  <use href="#bean" transform="translate(96 296) rotate(-28)"/>
+  <use href="#bean" transform="translate(70 332) rotate(18)"/>
+  <use href="#bean" transform="translate(420 412) rotate(30)"/>
+  <use href="#bean" transform="translate(456 392) rotate(-14) scale(.9)"/>
+  <use href="#bean" transform="translate(118 430) rotate(62) scale(.85)"/>
+  <use href="#bean" transform="translate(470 140) rotate(-40) scale(.8)"/>
+</svg>
