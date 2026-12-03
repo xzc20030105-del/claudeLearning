@@ -181,7 +181,7 @@
   /* ---------- 购物车 ---------- */
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (_) { cart = []; }
-  const saveCart = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) { /* 存储不可用时仅保留内存 */ } };
 
   function addToCart() {
     const { qty, ...cfg } = state;
